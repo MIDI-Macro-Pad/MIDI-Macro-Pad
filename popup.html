@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>MIDI Macro Pad</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <img src="icons/icon32.png" alt="" class="logo" />
+      <h1>MIDI Macro Pad</h1>
+    </header>
+
+    <div class="content">
+      <p class="hint" id="status-hint">Lade Status…</p>
+
+      <ul id="mapping-list" class="list"></ul>
+      <p class="empty-hint" id="empty-hint">Noch keine Zuordnungen angelegt.</p>
+
+      <button id="open-console" class="btn-primary full">🎛️ MIDI-Konsole öffnen</button>
+      <p class="note">Die Konsole muss als Tab geöffnet bleiben, damit MIDI-Signale erkannt werden.</p>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

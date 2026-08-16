@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>MIDI Macro Pad – Konsole</title>
+  <link rel="stylesheet" href="console.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="icons/icon48.png" alt="" />
+      <div>
+        <h1>MIDI Macro Pad</h1>
+        <p id="connection-status" class="status">MIDI-Zugriff wird angefragt…</p>
+      </div>
+    </header>
+
+    <section class="live-monitor">
+      <span class="label">Letztes empfangenes Signal:</span>
+      <span id="live-signal">–</span>
+    </section>
+
+    <section class="mappings-section">
+      <div class="section-head">
+        <h2>Zuordnungen</h2>
+        <button id="add-mapping-btn" class="btn-primary">+ Neue Zuordnung</button>
+      </div>
+
+      <div id="mapping-form" class="mapping-form hidden">
+        <div class="form-step" id="step-midi">
+          <p class="step-title">1. MIDI-Signal lernen</p>
+          <p class="step-desc">Drücke jetzt die gewünschte Taste / das Pad an deinem Controller.</p>
+          <button id="learn-midi-btn" class="btn-secondary">🎧 Warte auf MIDI-Signal…</button>
+          <p id="learned-midi" class="learned-value"></p>
+        </div>
+
+        <div class="form-step" id="step-action">
+          <p class="step-title">2. Aktion wählen</p>
+          <div class="action-type-toggle">
+            <button class="toggle-btn active" data-action-type="text">📝 Text einfügen</button>
+            <button class="toggle-btn" data-action-type="keys">⌨️ Tastenkombination</button>
+          </div>
+
+          <div id="action-text-panel" class="action-panel">
+            <textarea id="action-text-input" placeholder="Text, der eingefügt werden soll…"></textarea>
+          </div>
+
+          <div id="action-keys-panel" class="action-panel hidden">
+            <button id="learn-keys-btn" class="btn-secondary">⌨️ Tastenkombination aufnehmen</button>
+            <p id="learned-keys" class="learned-value"></p>
+            <p class="step-desc small">Funktioniert nur in Web-Apps, die selbst per JavaScript auf Tasten reagieren (z. B. Notion, Gmail, Slack).</p>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button id="save-mapping-btn" class="btn-primary" disabled>Speichern</button>
+          <button id="cancel-mapping-btn" class="btn-secondary">Abbrechen</button>
+        </div>
+      </div>
+
+      <ul id="mapping-list" class="mapping-list"></ul>
+      <p id="empty-hint" class="empty-hint">Noch keine Zuordnungen. Klicke oben auf „+ Neue Zuordnung“.</p>
+    </section>
+  </div>
+  <script src="console.js"></script>
+</body>
+</html>
